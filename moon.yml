@@ -1,0 +1,43 @@
+# yaml-language-server: $schema=https://moonrepo.dev/schemas/project.json
+layer: "application"
+language: "typescript"
+stack: "backend"
+tags: ["ts", "gateway", "service"]
+toolchains:
+  default: ["node"]
+project:
+  name: "gateway"
+  description: "FractionAX edge API gateway (Fastify)."
+
+fileGroups:
+  sources:
+    - "src/**/*"
+  tests:
+    - "src/**/*.test.ts"
+
+tasks:
+  build:
+    command: "pnpm exec tsc --build"
+    inputs:
+      - "@group(sources)"
+      - "tsconfig.json"
+    outputs:
+      - "dist"
+  dev:
+    command: "pnpm exec tsx watch src/server.ts"
+    preset: "server"
+  test:
+    command: "pnpm exec vitest run"
+    inputs:
+      - "@group(sources)"
+      - "@group(tests)"
+  lint:
+    command: "pnpm exec eslint ."
+    inputs:
+      - "@group(sources)"
+      - "eslint.config.js"
+  typecheck:
+    command: "pnpm exec tsc --noEmit"
+    inputs:
+      - "@group(sources)"
+      - "tsconfig.json"
